@@ -1,0 +1,30 @@
+{% extends 'layout_public.html' %}
+{% block title %}Citizen Sign In · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="form-shell centered-shell">
+    <div class="card form-card narrow-card">
+        <p class="eyebrow">Citizen wallet access</p>
+        <h1>Sign in to your digital credential wallet</h1>
+        <p class="subtle">Use your credential ID, citizen ID, or registered email together with your access PIN. This ensures that only the credential holder can open the wallet.</p>
+
+        <form method="post" class="form-grid">
+            <label>
+                <span>Credential ID, citizen ID, or registered email</span>
+                <input type="text" name="lookup_value" placeholder="Enter your credential reference" required>
+            </label>
+
+            <label>
+                <span>Access PIN</span>
+                <input type="password" name="access_pin" placeholder="Enter your access PIN" required>
+            </label>
+
+            <button class="btn btn-primary full-width" type="submit">Sign In to Wallet</button>
+        </form>
+
+        <div class="notice-panel">
+            <strong>Important</strong>
+            <p>Your access PIN is issued by the government issuing authority when the credential is created.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

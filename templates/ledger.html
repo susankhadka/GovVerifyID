@@ -1,0 +1,39 @@
+{% extends 'layout_admin.html' %}
+{% block title %}Audit Ledger · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Audit ledger</p>
+            <h1>Institution event history</h1>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event type</th>
+                    <th>Credential ID</th>
+                    <th>Actor</th>
+                    <th>Details</th>
+                    <th>Created at</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.id }}</td>
+                    <td><span class="badge badge-neutral">{{ event.event_type }}</span></td>
+                    <td>{{ event.credential_id or 'System' }}</td>
+                    <td>{{ event.actor }}</td>
+                    <td>{{ event.details }}</td>
+                    <td>{{ event.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

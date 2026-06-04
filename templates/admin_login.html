@@ -1,0 +1,23 @@
+{% extends 'layout_public.html' %}
+{% block title %}Issuing Authority Login · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="form-shell centered-shell">
+    <div class="card form-card narrow-card">
+        <p class="eyebrow">Government issuing authority</p>
+        <h1>Sign in to the credential management console</h1>
+        <p class="subtle">Use this area to issue new citizen credentials, manage existing records, review recent verification activity, and revoke credentials when they are no longer valid.</p>
+        <form method="post" class="form-grid">
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" placeholder="Enter authority username" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Enter authority password" required>
+            </label>
+            <button type="submit" class="btn btn-primary full-width">Login to Issuing Authority Console</button>
+        </form>
+     
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'layout_public.html' %}
+{% block title %}Platform Overview · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="card prose-card">
+    <p class="eyebrow">Platform overview</p>
+    <h1>What this system represents in a real institutional setting</h1>
+    <p>{{ app_name }} is designed as a realistic institutional identity portal for a government department, public authority, or public service provider. It models a digital credential service where an issuing authority manages records centrally, citizens access their own verified credentials, and service providers verify only the minimum information needed to deliver a service.</p>
+    <h3>Core modules</h3>
+    <ul>
+        <li><strong>Issuing authority console:</strong> issue credentials, monitor status, and revoke records when necessary.</li>
+        <li><strong>Citizen wallet:</strong> open a digital identity record using a known identifier and review active status.</li>
+        <li><strong>Selective disclosure:</strong> create temporary share tokens that reveal only chosen fields.</li>
+        <li><strong>Verification desk:</strong> validate a token or credential ID for real-world service checks.</li>
+        <li><strong>Audit ledger:</strong> maintain an append-only record of issue, share, verify, and revoke events.</li>
+    </ul>
+    
+    <h3>What it deliberately leaves out</h3>
+    <p>This version does not connect to a public blockchain, national identity system, or browser wallet. It is intentionally scoped as a robust, professional proof of concept that demonstrates workflow logic, governance, and user interaction in a controlled academic environment.</p>
+</section>
+{% endblock %}

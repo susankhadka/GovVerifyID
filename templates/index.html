@@ -1,0 +1,85 @@
+{% extends 'layout_public.html' %}
+{% block title %}{{ app_name }}{% endblock %}
+{% block content %}
+<section class="hero card hero-card">
+    <div>
+        <p class="eyebrow">UK Government digital trust service</p>
+        <h1>Secure citizen identity checks for government, partner, and online services</h1>
+        <p class="lead">GovVerify ID is a professional, institution-facing verification portal that allows government authorities to issue digital credentials, citizens to securely access their own wallet, and verifiers to confirm identity status without collecting unnecessary data.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('wallet_lookup') }}" class="btn btn-primary">Citizen Sign In</a>
+            <a href="{{ url_for('verifier') }}" class="btn btn-secondary">Verification Desk</a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-ghost">Issuing Authority Login</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="mini-stat">
+            <span>Total credentials</span>
+            <strong>{{ stats.total }}</strong>
+        </div>
+        <div class="mini-stat">
+            <span>Active identities</span>
+            <strong>{{ stats.active }}</strong>
+        </div>
+        <div class="mini-stat">
+            <span>Share sessions</span>
+            <strong>{{ stats.shares }}</strong>
+        </div>
+        <div class="mini-stat">
+            <span>Audit events</span>
+            <strong>{{ stats.events }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="grid three-col role-grid">
+    <article class="card feature-card feature-accent">
+        <p class="eyebrow">For citizens</p>
+        <h3>Access a secure digital wallet</h3>
+        <p>Citizens sign in with their credential reference and access PIN to open their own institutional credential and create privacy-preserving share tokens.</p>
+    </article>
+    <article class="card feature-card feature-accent">
+        <p class="eyebrow">For verifiers</p>
+        <h3>Check validity in seconds</h3>
+        <p>Public service staff, citizen support teams, placement officers, and partner organisations can verify a token or a credential ID and immediately see whether it is active or revoked.</p>
+    </article>
+    <article class="card feature-card feature-accent">
+        <p class="eyebrow">For issuing authority teams</p>
+        <h3>Issue, monitor, revoke</h3>
+        <p>The issuing authority console supports professional credential issuance, record management, and a permanent audit ledger for accountability and governance.</p>
+    </article>
+</section>
+
+<section class="grid two-col">
+    <article class="card">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Operational workflow</p>
+                <h3>How the service works</h3>
+            </div>
+        </div>
+        <div class="workflow-list">
+            <div class="workflow-step"><strong>1. Authority issues</strong><span>Government issuing authority creates a credential with a unique ID, access PIN, hash, status, and verification code.</span></div>
+            <div class="workflow-step"><strong>2. Citizen signs in</strong><span>The citizen opens the wallet using their credential reference plus secure access PIN.</span></div>
+            <div class="workflow-step"><strong>3. Citizen shares selectively</strong><span>The citizen chooses only the required fields and generates a temporary share token.</span></div>
+            <div class="workflow-step"><strong>4. Service verifies</strong><span>A government service or partner service checks the token or verification code and gets a clear valid/invalid result.</span></div>
+            <div class="workflow-step"><strong>5. Authority governs</strong><span>If a credential expires, is replaced, or becomes ineligible, the authority revokes it and the status updates immediately.</span></div>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Use cases</p>
+                <h3>Where this could be used</h3>
+            </div>
+        </div>
+        <div class="detail-grid usecase-grid">
+            <div><span>Public service access</span><strong>Confirm service eligibility before granting access to restricted spaces or services.</strong></div>
+            <div><span>Citizen discounts</span><strong>Share citizen status without exposing a full ID document or date of birth.</strong></div>
+            <div><span>Placement & internship checks</span><strong>Allow an employer or placement office to verify role and institution quickly.</strong></div>
+            <div><span>Online service enrolment</span><strong>Verify a user for portal features, exam access, or support services with auditable results.</strong></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

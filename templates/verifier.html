@@ -1,0 +1,83 @@
+{% extends 'layout_public.html' %}
+{% block title %}Verification Desk · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="grid two-col">
+    <article class="card form-card">
+        <p class="eyebrow">Verification desk</p>
+        <h1>Verify by share token</h1>
+        <p class="subtle">Use this workflow when a citizen has chosen which fields to reveal and has provided a temporary share token.</p>
+        <form method="post" class="form-grid">
+            <input type="hidden" name="mode" value="token">
+            <label>
+                <span>Share token</span>
+                <input type="text" name="token" placeholder="SHARE-XXXXXXXX" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Verify Share Token</button>
+        </form>
+    </article>
+
+    <article class="card form-card">
+        <p class="eyebrow">Direct service check</p>
+        <h1>Verify by credential ID</h1>
+        <p class="subtle">Use this workflow when a trusted service has the credential ID and verification code, such as an internal government or citizen-services check.</p>
+        <form method="post" class="form-grid">
+            <input type="hidden" name="mode" value="credential">
+            <label>
+                <span>Credential ID</span>
+                <input type="text" name="credential_id" placeholder="CID-XXXXXXXX" required>
+            </label>
+            <label>
+                <span>Verification code</span>
+                <input type="text" name="verification_code" placeholder="VC-XXXXXX" required>
+            </label>
+            <button class="btn btn-secondary" type="submit">Verify Credential</button>
+        </form>
+    </article>
+</section>
+
+{% if verification_result %}
+<section class="card result-card {{ 'valid-card' if verification_result.valid else 'invalid-card' }}">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Verification result</p>
+            <h2>{{ 'Identity confirmed' if verification_result.valid else 'Verification unsuccessful' }}</h2>
+        </div>
+        <span class="badge badge-{{ 'success' if verification_result.valid else 'danger' }}">
+            {{ 'Valid' if verification_result.valid else 'Invalid' }}
+        </span>
+    </div>
+
+    {% if verification_result.valid %}
+        {% if verification_result.type == 'share_token' %}
+        <div class="detail-grid">
+            <div><span>Credential ID</span><strong>{{ verification_result.credential.credential_id }}</strong></div>
+            <div><span>Token</span><strong><code>{{ verification_result.token.token }}</code></strong></div>
+            <div><span>Status</span><strong>{{ verification_result.credential.status }}</strong></div>
+            <div><span>Token expiry</span><strong>{{ verification_result.token.expires_at }}</strong></div>
+        </div>
+
+        <h3>Fields disclosed to the verifier</h3>
+        <div class="detail-grid">
+            {% for key, value in verification_result.disclosed.items() %}
+            <div><span>{{ key.replace('_', ' ').title() }}</span><strong>{{ value }}</strong></div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="detail-grid">
+            <div><span>Credential ID</span><strong>{{ verification_result.credential.credential_id }}</strong></div>
+            <div><span>Holder name</span><strong>{{ verification_result.credential.full_name }}</strong></div>
+            <div><span>Status</span><strong>{{ verification_result.credential.status }}</strong></div>
+            <div><span>Institution</span><strong>{{ verification_result.credential.institution }}</strong></div>
+            <div><span>Credential type</span><strong>{{ verification_result.credential.role_type }}</strong></div>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="notice-panel">
+            <strong>Verification failed</strong>
+            <p>{{ verification_result.message }}</p>
+            <p class="subtle">No credential details are displayed for unsuccessful verification attempts.</p>
+        </div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

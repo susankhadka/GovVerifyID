@@ -1,0 +1,72 @@
+{% extends 'layout_admin.html' %}
+{% block title %}Issuing Authority Console · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="section-head card split-head">
+    <div>
+        <p class="eyebrow">Issuing authority console</p>
+        <h1>Credential operations dashboard</h1>
+        <p class="subtle">Issue new digital identities, monitor record health, review verification events, and manage governance actions from one operational console.</p>
+    </div>
+    <div class="inline-actions">
+        <a href="{{ url_for('issue_credential') }}" class="btn btn-primary">Issue New Credential</a>
+        <a href="{{ url_for('credentials') }}" class="btn btn-secondary">Open Record Register</a>
+    </div>
+</section>
+
+<section class="grid stats-grid">
+    <article class="card stat-card"><p>Total credentials</p><h2>{{ stats.total }}</h2><span class="subtle">All records issued by the authority</span></article>
+    <article class="card stat-card"><p>Active</p><h2>{{ stats.active }}</h2><span class="subtle">Available for successful verification</span></article>
+    <article class="card stat-card"><p>Revoked</p><h2>{{ stats.revoked }}</h2><span class="subtle">No longer eligible for service use</span></article>
+    <article class="card stat-card"><p>Open share tokens</p><h2>{{ stats.shares }}</h2><span class="subtle">Temporary disclosure sessions created by users</span></article>
+</section>
+
+<section class="grid two-col">
+    <article class="card">
+        <div class="section-head">
+            <h3>Recent credential activity</h3>
+            <a href="{{ url_for('credentials') }}">See full register</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Credential ID</th>
+                        <th>Holder</th>
+                        <th>Status</th>
+                        <th>Issued</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in recent_credentials %}
+                    <tr>
+                        <td>{{ item.credential_id }}</td>
+                        <td>{{ item.full_name }}</td>
+                        <td><span class="badge badge-{{ 'success' if item.status == 'Active' else 'danger' }}">{{ item.status }}</span></td>
+                        <td>{{ item.issued_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="section-head">
+            <h3>Latest institutional events</h3>
+            <a href="{{ url_for('ledger') }}">Open audit ledger</a>
+        </div>
+        <div class="timeline">
+            {% for event in recent_events %}
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                    <p class="timeline-title">{{ event.event_type }} by {{ event.actor }}</p>
+                    <p class="subtle">{{ event.details }}</p>
+                    <small>{{ event.created_at }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

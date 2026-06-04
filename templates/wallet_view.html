@@ -1,0 +1,85 @@
+{% extends 'layout_public.html' %}
+{% block title %}Citizen Wallet · {{ credential.credential_id }}{% endblock %}
+{% block content %}
+<section class="grid two-col wallet-grid">
+    <article class="card">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Citizen wallet</p>
+                <h1>{{ credential.full_name }}</h1>
+            </div>
+            <span class="badge badge-{{ 'success' if credential.status == 'Active' else 'danger' }}">{{ credential.status }}</span>
+        </div>
+        <p class="subtle">This wallet represents the holder view of an issued institutional credential. The record can be presented for services such as public service access, citizen discounts, benefit or licence checks, or public service identity confirmation.</p>
+        <div class="detail-grid">
+            <div><span>Credential ID</span><strong>{{ credential.credential_id }}</strong></div>
+            <div><span>Citizen / reference ID</span><strong>{{ credential.citizen_id or 'N/A' }}</strong></div>
+            <div><span>Email</span><strong>{{ credential.email or 'N/A' }}</strong></div>
+            <div><span>Institution</span><strong>{{ credential.institution or 'N/A' }}</strong></div>
+            <div><span>Credential type</span><strong>{{ credential.role_type or 'N/A' }}</strong></div>
+            <div><span>Expiry</span><strong>{{ credential.expiry_date or 'N/A' }}</strong></div>
+            <div><span>Verification code</span><strong><code>{{ credential.verification_code }}</code></strong></div>
+            <div><span>Credential hash</span><strong class="hash-preview">{{ credential.credential_hash }}</strong></div>
+        </div>
+    </article>
+
+    <article class="card">
+        <p class="eyebrow">Selective disclosure</p>
+        <h2>Create a service share token</h2>
+        <p class="subtle">Choose only the fields you want the verifier to see. This helps model privacy-first disclosure rather than sharing the full record every time.</p>
+        <form method="post" class="form-grid">
+            <div class="check-grid">
+                <label><input type="checkbox" name="fields" value="full_name" checked> Full name</label>
+                <label><input type="checkbox" name="fields" value="citizen_id"> Citizen / reference ID</label>
+                <label><input type="checkbox" name="fields" value="email"> Email</label>
+                <label><input type="checkbox" name="fields" value="institution"> Institution</label>
+                <label><input type="checkbox" name="fields" value="role_type"> Credential type</label>
+                <label><input type="checkbox" name="fields" value="expiry_date"> Expiry date</label>
+            </div>
+            <button class="btn btn-primary" type="submit">Generate Share Token</button>
+        </form>
+
+        {% if latest_token %}
+        <div class="notice-panel success-panel">
+            <strong>Latest share token</strong>
+            <p><code>{{ latest_token.token }}</code></p>
+            <p class="subtle">Created {{ latest_token.created_at }} · Expires {{ latest_token.expires_at }}</p>
+        </div>
+        {% endif %}
+    </article>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Recent disclosure sessions</p>
+            <h3>Generated share tokens</h3>
+        </div>
+        <a href="{{ url_for('verifier') }}">Open verification desk</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Selected fields</th>
+                    <th>Created</th>
+                    <th>Expires</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for token in active_tokens %}
+                <tr>
+                    <td><code>{{ token.token }}</code></td>
+                    <td>{{ token.selected_fields }}</td>
+                    <td>{{ token.created_at }}</td>
+                    <td>{{ token.expires_at }}</td>
+                    <td><span class="badge badge-{{ 'success' if token.is_active else 'danger' }}">{{ 'Active' if token.is_active else 'Inactive' }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
